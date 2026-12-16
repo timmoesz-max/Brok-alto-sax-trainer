@@ -1,62 +1,64 @@
-# Saxscription – werkende tool (altsax)
+# Saxscription – Altsax → partituur
 
-Dit is **geen** web-app zoals Songscription, maar een tool die **wel echt iets doet**:
+Eenvoudige website voor altsax: **upload of neem audio op** → noten detecteren → partituur + MIDI.
 
-- YouTube-link → audio downloaden  
-- Of lokaal audiobestand  
-- Pitch-detectie (monofoon, altsax-bereik)  
-- Output: **MIDI** + **MusicXML**  
-- Open in **MuseScore** → echte partituur + PDF  
+Live gebruiken via **GitHub Pages** (gratis).
 
-## Vereisten
+---
 
-- Python 3.9+
-- ffmpeg (meestal al geïnstalleerd op Linux/Mac)
-- Packages:
+## Snel online zetten (GitHub Pages)
 
-```bash
-pip install yt-dlp librosa pretty_midi music21 soundfile numpy
-```
+1. Maak een nieuwe repository op GitHub (bijv. `saxscription`).
+2. Upload **alle bestanden** uit deze map (`index.html`, `README.md`, map `cli/`).
+3. Ga in de repo naar **Settings → Pages**.
+4. Bij **Source** kies: **Deploy from a branch**.
+5. Branch: `main` (of `master`), map: `/ (root)`.
+6. Klik **Save**.
+7. Wacht 1–2 minuten. Je site staat op:
 
-## Gebruik
+   `https://JOUW-GEBRUIKERSNAAM.github.io/saxscription/`
 
-```bash
-# YouTube
-python3 saxscription.py "https://www.youtube.com/watch?v=XXXX"
+(Vervang `JOUW-GEBRUIKERSNAAM` en `saxscription` door jouw namen.)
 
-# Lokaal bestand
-python3 saxscription.py mijn_opname.mp3
+---
 
-# Met geschreven altsax-notatie (Es, +9 half tonen)
-python3 saxscription.py "https://youtu.be/XXXX" --written
+## Wat de website doet
 
-# Alleen MIDI, geen MusicXML
-python3 saxscription.py opname.wav --no-xml
-```
+| Functie | Werkt? |
+|--------|--------|
+| Audio uploaden (MP3, WAV, …) | Ja |
+| Microfoon opnemen | Ja |
+| Demo-melodie | Ja |
+| Partituur (notenbalk) | Ja |
+| Origineel beluisteren | Ja |
+| MIDI downloaden | Ja |
+| YouTube-link automatisch | **Nee** (browser kan dat niet) |
+| Foto van bladmuziek | **Nee** |
 
-## Resultaat
+**Tip:** wil je een YouTube-nummer? Download de audio eerst (bijv. met een YouTube-downloader) en upload het bestand op de site.
 
-- `*.mid` → open in MuseScore, GarageBand, Logic, …  
-- `*.musicxml` → open in MuseScore → partituur bewerken → PDF exporteren  
+---
+
+## Extra: YouTube via de computer (CLI)
+
+In de map `cli/` staat een Python-tool die wél een YouTube-link kan verwerken.
+
+Zie `cli/README-CLI.md` voor installatie en gebruik  
+(of open de repo in **GitHub Codespaces** en run daar de CLI).
+
+---
+
+## Lokaal testen
+
+Open gewoon `index.html` in Chrome of Firefox  
+(of gebruik een lokale server: `python -m http.server 8000`).
+
+---
 
 ## Beperkingen (eerlijk)
 
-| Wat | Status |
-|-----|--------|
-| Solo altsax / monofoon | Redelijk |
-| Duidelijke opname | Beter resultaat |
-| Mix / band / veel reverb | Vaak rommelig |
-| Snelle runs / ornamenten | Kan missen of versimpelen |
-| Zelfde kwaliteit als Songscription AI | Nee |
+- Werkt het best met **solo, heldere** altsax-opnames.
+- Geen zware AI zoals Songscription – eenvoudige pitch-detectie in de browser.
+- Geen echte YouTube-extractie op de website (technische beperking van browsers).
 
-Dit gebruikt klassieke pitch-tracking (librosa pyin), geen zwaar getraind AI-model.  
-Voor Songscription-niveau heb je cloud-AI + veel trainingsdata nodig.
-
-## Workflow naar partituur
-
-1. Run het script  
-2. Open het `.mid` of `.musicxml` in [MuseScore](https://musescore.org) (gratis)  
-3. Controleer / corrigeer noten  
-4. Exporteer als PDF  
-
-Als je altsax-partituur wilt lezen zoals je speelt: gebruik `--written`.
+Gemaakt als praktische tool voor altsax-spelers.
