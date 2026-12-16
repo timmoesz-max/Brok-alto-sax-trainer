@@ -1,0 +1,7 @@
+yt-dlp
+librosa
+pretty_midi
+music21
+soundfile
+numpy
+scipy
